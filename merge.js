@@ -2,6 +2,7 @@
 function emptyBook(){return {fields:{},events:{}}}
 function flatten(s){
  const out={}
+ for(const [id,r] of Object.entries(s.srs||{}))out['d'+id]=r
  for(const v of s.tests||[])out['q'+v.id]=v
  for(const [id,v] of Object.entries(s.s))out['s'+id]=v
  for(const id of s.fav)out['f'+id]=true
@@ -31,6 +32,7 @@ function expand(book){
   if(key[0]==='f')s.fav.push(id)
   if(key[0]==='r')s.reset[id]=v
   if(key[0]==='q')(s.tests??=[]).push(v)
+  if(key[0]==='d')(s.srs??={})[id]=v
   if(key==='c')[s.last,s.cursor]=v
  }
  return s

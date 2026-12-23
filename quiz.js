@@ -49,6 +49,7 @@ function questions(pool,kind,n,audio){
  if(kind!==-1&&kind!==k||k===1&&!audio)continue
  const bag=[]
  for(const w of mix(pool)){
+ if(!w[2]&&[1,2,5].includes(k))continue
  const options=[0,1,6].includes(k)?choices(w,pool,k):null,blank=k===3?hole(w):''
  if([0,1,6].includes(k)&&!options||k===3&&!blank)continue
  bag.push({w,k,options,blank})
@@ -92,7 +93,7 @@ function renderQ(){
  let hint=['Chọn nghĩa phù hợp','Nghe rồi chọn chữ Hán',vi,vi+' · Điền chữ Hán còn thiếu hoặc nhập trọn từ bằng chữ Hán hay Pinyin.','Nhập một nghĩa trong danh sách của bạn','Nhập cả dấu thanh. Có thể gõ ni3 hao3.', 'Chọn chữ Hán phù hợp'][k]
  let input=options?'<div class=options>'+options.map((x,j)=>btn('<span>'+'ABCD'[j]+'</span>'+esc(x),'chooseQ('+j+')','answer')).join('')+'</div>':
  '<div class="row entry"><input autocomplete=off spellcheck=false id=typed placeholder="'+(['','','Gõ chữ Hán thay cho vẽ','Từ còn thiếu','Nghĩa tiếng Việt','Pinyin'][k])+'" onkeydown="if(event.key===\'Enter\'&&!event.isComposing)submitText()">'+btn('Kiểm tra đáp án','submitText()','primary')+'</div>'
- if(k===2)input='<p>Viết vào ô bên dưới rồi đối chiếu. Nếu gõ chữ Hán, máy sẽ chấm phần gõ.</p><canvas id=ink width=1080 height=360 aria-label="Khung viết chữ Hán"></canvas><div class="row center">'+btn('Hoàn tác','exam.strokes.pop();drawInk()')+btn('Xóa nét','exam.strokes=[];drawInk()')+btn('Đối chiếu mẫu','modelQ()','active')+'</div><div id=model></div>'+input
+ if(k===2)input='<p>Viết vào ô bên dưới rồi đối chiếu. Nếu gõ chữ Hán, máy sẽ chấm phần gõ.</p><canvas id=ink width=1080 height=360 aria-label="Khung viết chữ Hán"></canvas><div class="row center">'+btn('Hoàn tác','exam.strokes.pop();drawInk()')+btn('Xóa nét','exam.strokes=[];drawInk()')+btn('AI · Viết từng chữ','practiceInk(true)','primary')+btn('Đối chiếu mẫu','modelQ()','active')+'</div><div id=model></div>'+input
  if(k===5||k===3)input+='<div class=tones>'+['aāáǎà','eēéěè','iīíǐì','oōóǒò','uūúǔù','üǖǘǚǜ'].map(row=>Array.from(row).map(c=>btn(c,"insertTone('"+c+"')")).join('')).join('')+'</div>'
  A.innerHTML='<div class="row spread"><h2>'+esc(e.label)+'</h2>'+soundButton()+'</div><section class="box exam"><div class="row spread"><b>Câu '+(e.at+1)+' / '+e.list.length+'</b><small>Đúng '+e.answers.filter(r=>r.ok).length+' câu</small></div><progress max="'+e.list.length+'" value="'+(e.at+1)+'"></progress><div class=center><h2>'+examTypes[k]+'</h2><div id=prompt>'+prompt+'</div><p>'+hint+'</p></div>'+(k===1?'<div class="row center">'+btn('Nghe từ','playQ(1)','primary')+btn('Đọc chậm','playQ(.6)')+btn('Lỗi âm thanh','replaceAudio()')+'</div>':'')+'<div id=work>'+input+'</div><div id=feedback role=status></div></section>'
  if(k===2)bindInk()
@@ -153,7 +154,7 @@ function advanceQ(){if(!exam.done)return;if(exam.at+1===exam.list.length)return 
 function saveExam(){
  const e=exam
  const row={id:e.id,time:Date.now(),scope:e.scope,label:e.label,mode:e.retry?'Ôn câu sai':examModes[e.k+1],total:e.list.length,good:e.answers.filter(x=>x.ok).length,self:e.answers.filter(x=>x.self).length,wrong:e.list.filter((q,j)=>!e.answers[j].ok).map(q=>q.w[0])}
- e.record=row;(state.tests??=[]).push(row)
+ quizProgress(e);e.record=row;(state.tests??=[]).push(row)
  try{save()}catch{say('Không lưu được điểm. Hãy kiểm tra dung lượng bộ nhớ của trình duyệt.')}
 }
 function resultsQ(){
@@ -164,6 +165,6 @@ function resultsQ(){
 function retryQ(){const e=exam;runQuiz(e.i,e.k,e.list.filter((q,j)=>!e.answers[j].ok));exam.retry=true}
 function grades(i=-2){
  const rows=marks(i)
- A.innerHTML='<div class="row spread"><h1>Bảng điểm</h1>'+btn('Kiểm tra mới','quizMenu('+(i===-2?0:i)+')','primary')+'</div><div class="box exam"><div class=row>'+scopeSelect(i,true)+'</div><p>'+rows.length+' lần hoàn thành'+(rows.length?' · Trung bình '+(rows.reduce((n,r)=>n+r.good/r.total*10,0)/rows.length).toFixed(1).replace('.',',')+'/10':'')+'</p><div class=gradeWrap id=resultTable><table><thead><tr><th>Lần</th><th>Bài / Chủ đề</th><th>Thời gian</th><th>Dạng bài</th><th>Đúng</th><th>Tự chấm</th><th>Điểm /10</th></tr></thead><tbody>'+rows.map(r=>'<tr><td>'+marksByScope(r)+'</td><td>'+esc(r.label)+'</td><td>'+new Date(r.time).toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'})+'</td><td>'+esc(r.mode)+'</td><td>'+r.good+'/'+r.total+'</td><td>'+r.self+'</td><td><b>'+mark(r)+'</b></td></tr>').join('')+'</tbody></table></div>'+(rows.length?'':'<p>Hoàn thành một bài kiểm tra để xem điểm tại đây.</p>')+'<small>Mỗi lần làm lại câu sai cũng được lưu thành một lượt riêng. Điểm đã bao gồm các câu viết tay tự chấm.</small></div>'
+ A.innerHTML='<div class="row spread"><h1>Bảng điểm</h1>'+btn('Kiểm tra mới','quizMenu('+(i===-2?0:i)+')','primary')+'</div><div class="box exam"><div class=row>'+scopeSelect(i,true)+'</div><p>'+rows.length+' lần hoàn thành'+(rows.length?' · Trung bình '+(rows.reduce((n,r)=>n+r.good/r.total*10,0)/rows.length).toFixed(1).replace('.',',')+'/10':'')+'</p>'+scorePlot(rows)+'<div class=gradeWrap id=resultTable><table><thead><tr><th>Lần</th><th>Bài / Chủ đề</th><th>Thời gian</th><th>Dạng bài</th><th>Đúng</th><th>Tự chấm</th><th>Điểm /10</th></tr></thead><tbody>'+rows.map(r=>'<tr><td>'+marksByScope(r)+'</td><td>'+esc(r.label)+'</td><td>'+new Date(r.time).toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'})+'</td><td>'+esc(r.mode)+'</td><td>'+r.good+'/'+r.total+'</td><td>'+r.self+'</td><td><b>'+mark(r)+'</b></td></tr>').join('')+'</tbody></table></div>'+(rows.length?'':'<p>Hoàn thành một bài kiểm tra để xem điểm tại đây.</p>')+'<small>Mỗi lần làm lại câu sai cũng được lưu thành một lượt riêng. Điểm đã bao gồm các câu viết tay tự chấm.</small></div>'
 }
 function marksByScope(r){return (state.tests||[]).filter(x=>x.scope===r.scope&&x.time<=r.time).length}

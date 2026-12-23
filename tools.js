@@ -26,7 +26,7 @@ function illustration(src){
 function soundbar(){
  return '<div class="row center sounds">'+btn('Nghe từ','speak()','active')+btn('Đọc chậm','speak(1,0.58)')+(deck[pos][4]?'<span id=sentence hidden>'+btn('Nghe ví dụ','speak(4)')+'</span>':'')+'</div>'
 }
-function openWordEditor(i=0){
+function openWordEditor(i=0,original=null,remove=false){
  if(!url||!units.length){go(6);say('Kết nối Google Sheets trước để thêm từ vào đúng bài. Xem hướng dẫn thiết lập.');return}
  const d=$('#editor')
  d.innerHTML='<div class="row spread"><h2>Thêm từ vựng</h2>'+btn('Đóng',"$(\'#editor\').close()")+'</div><form id=addWord><label>Bài học hoặc chủ đề<select name=sheet>'+units.map((u,j)=>'<option value="'+esc(u.name)+'" '+(j===i?'selected':'')+'>'+esc(title(j))+'</option>').join('')+'</select></label>'+
@@ -37,6 +37,22 @@ function openWordEditor(i=0){
  f.w0.value='W'+crypto.randomUUID().slice(0,12)
  for(const inp of [f.w2,f.w5])inp.onblur=()=>inp.value=tone(inp.value)
  let imageData='',busy=false
+ const submit=f.querySelector('button')
+ const fields=['Hán Việt','Bộ thủ','Từ loại'].map((l,j)=>'<label>'+l+'<input name=w'+(j+8)+' maxlength=500></label>').join('')
+ f.w7.parentElement.insertAdjacentHTML('beforebegin',fields+'<small>Hán tự và ví dụ được tự động phiên âm khi ô Pinyin trống. Kiểm tra chữ đa âm trước khi lưu.</small>')
+ if(original){
+ d.querySelector('h2').textContent=remove?'Xóa từ khỏi bộ này':'Chỉnh sửa từ'
+ for(let j=0;j<11;j++)f.elements['w'+j].value=original[j]||''
+ f.w0.readOnly=true;f.elements.namedItem('sheet').disabled=true
+ if(original[7]?.startsWith('data:')){imageData=original[7];f.w7.value=''}
+ $('#preview').innerHTML=illustration(original[7])
+ f.w7.oninput=()=>{imageData=''}
+ f.w7.parentElement.insertAdjacentHTML('afterend','<button type=button id=clearPic>Xóa ảnh hiện tại</button>')
+ $('#clearPic').onclick=()=>{imageData='';f.photo.value='';f.w7.value='';$('#preview').innerHTML=''}
+ submit.textContent=remove?'Xác nhận xóa khỏi bộ này':'Lưu thay đổi'
+ if(remove){submit.className='danger';for(let el of f.querySelectorAll('input:not([name=key]),#clearPic'))el.disabled=true}
+ }
+ autoPin(f)
  f.w7.onchange=()=>{if(!f.photo.files.length)$('#preview').innerHTML=illustration(f.w7.value.trim())}
  f.photo.onchange=async()=>{
  const file=f.photo.files[0];imageData='';$('#preview').innerHTML=''
@@ -59,15 +75,17 @@ function openWordEditor(i=0){
  e.preventDefault()
  const result=$('#result')
  if(busy||f.photo.files.length&&!imageData)return result.textContent='Hãy kiểm tra ảnh trước khi lưu.'
- const row=Array.from({length:8},(_,j)=>f.elements['w'+j].value.trim())
+ const row=Array.from({length:11},(_,j)=>f.elements['w'+j].value.trim())
  row[2]=tone(row[2]);row[5]=tone(row[5]);row[7]=imageData||row[7]
  if(row[7]&&!safeImage(row[7]))return result.textContent='Dùng URL ảnh trực tiếp bắt đầu bằng https://.'
  if(url!==endpoint)return result.textContent='Nguồn đã thay đổi. Hãy mở lại cửa sổ.'
- const button=f.querySelector('button');button.disabled=true;result.textContent='Đang lưu…'
+ if(remove&&!confirm('Xóa '+original[1]+' khỏi '+units[i].name+'? Các bộ khác vẫn giữ từ này.'))return
+ const button=submit;button.disabled=true;result.textContent='Đang lưu…'
  try{
- const resp=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({key:f.elements.namedItem('key').value,row,sheet:f.elements.namedItem('sheet').value}),signal:AbortSignal.timeout(45000)})
+ const resp=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({key:f.elements.namedItem('key').value,row,original:original?.original||original,action:remove?'delete':original?'edit':'add',sheet:f.elements.namedItem('sheet').value}),signal:AbortSignal.timeout(45000)})
  const out=await resp.json();if(!out.ok)throw Error(out.error||'Cập nhật Code.gs và triển khai phiên bản mới.')
  f.elements.namedItem('key').value='';d.close();await sync(endpoint,true)
+ if(original&&units[i]&&units[i].ids.includes(row[0])!==remove){manageWords(i);return}
  if(units.some(u=>u.name===f.elements.namedItem('sheet').value&&u.ids.includes(row[0])))say('Đã thêm '+row[1]+' vào '+f.elements.namedItem('sheet').value+'.')
  }catch(err){result.textContent='Chưa xác nhận được việc lưu. Kiểm tra Sheets trước khi thử lại. '+err.message}finally{button.disabled=false}
  }
