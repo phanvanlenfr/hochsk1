@@ -1,0 +1,46 @@
+<!doctype html><html lang=vi><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>HSK 1 · Đồng bộ tiến độ</title><style>body{font:17px/1.65 Arial;color:#183153;max-width:820px;margin:4% auto;padding:20px}h2,a{color:#155caa}li{margin:12px 0}code,pre{background:#edf5ff;padding:3px;overflow-wrap:anywhere}pre{white-space:pre-wrap;padding:16px}aside{background:#dcf5ed;padding:16px;border-radius:12px}</style>
+<h1>HSK 1 · Từ vựng, âm thanh và hình ảnh</h1>
+<aside>Đã có website? Giữ lại config.js, firebase-config.js, địa chỉ GitHub Pages, ID từ và URL /exec cũ. Không đưa mã ghi EDITOR_KEY vào các tệp trên GitHub.</aside>
+<h2>A. Chuẩn bị Google Sheets</h2>
+<ol><li>Nếu có bảng cũ, tạo bản sao lưu. Giữ nguyên hai Index và thứ tự 7 cột hiện có. Thêm Image_URL tại H1 của mỗi Lesson và Topic. Bỏ qua việc nhập bảng mẫu.</li>
+<li>Nếu làm mới, tải <a href="HSK1-Mau.xlsx">HSK1-Mau.xlsx</a> lên Google Drive, mở bằng Google Sheets và chọn Tệp → Lưu dưới dạng Google Trang tính. Mẫu có 15 bài và 8 chủ đề gợi ý, có thể đổi tiêu đề trong cột C của hai Index. Hai từ mẫu dùng cùng ID ở Lesson_01 và Topic_01. Các bộ còn lại để trống. Xóa hai dòng mẫu ở cả hai bộ nếu không dùng.</li>
+<li>Phương án khác cho bảng hoàn toàn mới là tạo Google Sheets trống, dán Code.gs như phần B rồi chọn hàm taoBangMau → Chạy. Không cần làm cả hai cách. Không chạy hàm này trên bảng cũ.</li></ol>
+<h2>B. Bật quyền thêm từ từ website</h2>
+<ol><li>Tại bảng tính, mở Tiện ích mở rộng → Apps Script. Thay mã cũ bằng toàn bộ Code.gs trong ZIP, lưu. Tệp HSK1-AppsScript.txt có cùng nội dung. Nếu được yêu cầu, xem và cấp quyền cho dự án của bạn.</li>
+<li>Mở bánh răng Project Settings → Script properties → Add script property. Tên là <code>EDITOR_KEY</code>. Dùng trình quản lý mật khẩu tạo chuỗi ngẫu nhiên riêng ít nhất 24 ký tự và lưu lại. Không dùng mật khẩu Google. Ai có mã và URL đều có thể thêm dòng. Nếu lộ mã, thay giá trị trong Script properties.</li>
+<li>Nếu đã có bản triển khai, chọn Deploy → Manage deployments → biểu tượng bút → Version → New version → Deploy. Giữ đúng URL /exec cũ vì tiến độ gắn với URL này. Nếu mới tạo, chọn Deploy → New deployment → Web app, Execute as Me và Who has access là Anyone. Sao chép địa chỉ /exec. Với cấu hình này, người có URL có thể đọc từ và hình ở các bộ bật, kể cả không đăng nhập. Chỉ dùng tài liệu và hình cho phép chia sẻ. Tài khoản trường có thể chặn quyền này.</li>
+<li>Mở URL /exec trong tab mới. Nếu JSON có units và "version":3, bản mới đã chạy. Không chạy doGet hoặc doPost bằng nút Run. Mã ghi chỉ dùng trong biểu mẫu Thêm từ. Firebase quản lý tiến độ riêng.</li></ol>
+<h2>C. Đăng lên GitHub</h2>
+<ol><li>Giải nén HSK1-Plus.zip một lần, giữ nguyên source.zip bên trong. Nếu đã có kho cũ, sao lưu hai tệp cấu hình. Khi dùng cấu hình riêng, bỏ hai bản mẫu config.js và firebase-config.js khỏi danh sách tải lên để giữ bản đang có trên GitHub.</li>
+<li>Nếu làm mới, tạo kho tại <a href="https://github.com/new">github.com/new</a>, ví dụ hsk1, chọn Public và tạo README. Nếu muốn mặc định mở cùng bảng, dán URL /exec vào giữa hai dấu nháy của ENDPOINT trong config.js. URL này sẽ công khai. Cấu hình Firebase theo phần dưới nếu muốn đồng bộ tiến độ.</li>
+<li>Mở kho → Code → Add file → Upload files. Kéo nội dung bên trong thư mục đã giải nén vào cùng cấp với index.html cũ. Đảm bảo có tools.js, account.js, merge.js, script.js, style.css, scene.svg, index.html, guide.html, HUONG-DAN.html, HSK1-Mau.xlsx, source.zip và hai tệp cấu hình. Code.gs chỉ chạy trong Apps Script. Không tải dữ liệu riêng tư lên GitHub. Commit changes vào main.</li>
+<li>Với kho mới, chọn Settings → Pages → Deploy from a branch → main → /(root) → Save. Với kho cũ, dùng thư mục đã thiết lập. Chờ Actions báo thành công, mở Visit site, nhấn Ctrl + F5. Trên điện thoại tải lại trang.</li></ol>
+<h2>D. Kiểm tra hai chiều</h2>
+<ol><li>Trong Cài đặt, dán URL /exec và kết nối. Dùng cùng địa chỉ trên mọi thiết bị. Mở Theo bài học → Bài 02 → Thêm từ. Nhập chữ Hán, Pinyin, nghĩa, ví dụ tùy chọn, chọn ảnh rồi nhập mã ghi. Lưu. Kiểm tra dòng mới ở Lesson_02.</li>
+<li>Để thêm trực tiếp trong Sheets, nhập A–D gồm ID duy nhất dạng văn bản, chữ Hán, Pinyin, nghĩa. E–G dành cho ví dụ tiếng Trung, Pinyin, bản dịch. H nhận URL ảnh trực tiếp HTTPS. Không dán ảnh nổi hoặc dùng hàm IMAGE. Ảnh chọn trên web được thu nhỏ thành JPEG lưu dạng văn bản dài ở H. Không sửa chuỗi này. Một từ ở nhiều bộ cần cùng ID để chia sẻ tiến độ. Khi đổi nội dung, sửa các dòng tương ứng ở từng bộ.</li>
+<li>Nhấn Làm mới dữ liệu và mở lại bài để thấy thay đổi ngay. Trang chủ kiểm tra danh sách khoảng mỗi phút khi đang mở. Bộ đang học giữ nguyên tới lúc mở lại. Nếu mạng bị gián đoạn, kiểm tra dòng trong Sheets trước khi gửi lại. Website chỉ thêm dòng, việc sửa và xóa thực hiện trên Sheets.</li>
+<li>Thử ni3 hao3, nv3, xie4xie5. Website chuyển dấu thanh từ Pinyin có số, không tự đoán phiên âm từ Hán tự. Bấm Nghe từ hoặc Đọc chậm. Lật thẻ để thấy Pinyin, hình ảnh, nghĩa và Nghe ví dụ khi có câu. Nếu không có tiếng, kiểm tra âm lượng, cài giọng tiếng Trung phổ thông trong cài đặt chuyển văn bản thành giọng nói và thử lại bằng Chrome.</li></ol>
+<h1>HSK 1 · Học trên hai thiết bị</h1>
+<aside>Giữ nguyên địa chỉ GitHub Pages và trình duyệt cũ. Đừng xóa dữ liệu trang. Nếu đã sửa config.js, giữ lại tệp này hoặc sao chép giá trị ENDPOINT cũ trước khi cập nhật.</aside>
+<h2>1. Tạo dịch vụ đồng bộ một lần</h2>
+<ol><li>Vào <a href="https://console.firebase.google.com/">Firebase Console</a>, tạo dự án riêng. Không cần bật Analytics. Chọn biểu tượng Web (&lt;/&gt;), đặt tên HSK1, đăng ký ứng dụng. Bỏ qua Firebase Hosting vì website dùng GitHub Pages.</li>
+<li>Trong Authentication → Sign-in method, bật Google, chọn email hỗ trợ và lưu. Trong Authentication → Settings → Authorized domains, thêm tên miền GitHub Pages, ví dụ <code>pvlen.github.io</code>. Thay pvlen bằng tên GitHub thật, bỏ https:// và /hsk1/. Nếu dùng tên miền riêng, thêm đúng tên miền đó.</li>
+<li>Trong Firestore Database, tạo cơ sở dữ liệu (default) ở chế độ Production. Chọn khu vực gần bạn. Mở Rules, thay nội dung bằng toàn bộ tệp firestore.rules rồi nhấn Publish. Chỉ làm bước này trong dự án mới dành riêng cho HSK. Tải tệp quy tắc lên GitHub không tự kích hoạt quy tắc.</li>
+<li>Trong Project settings → General → Your apps → SDK setup and configuration, chọn Config. Mở firebase-config.js bằng Notepad, thay đúng chữ null bằng khối từ dấu { đến } của firebaseConfig. Giữ nguyên authDomain do Firebase cung cấp. Không dán cả đoạn import hay const. Ví dụ hình thức tệp sau khi sửa:</li></ol>
+<pre>window.HSK_FIREBASE = {
+  apiKey: "giá trị từ ứng dụng Web",
+  authDomain: "…firebaseapp.com",
+  projectId: "…",
+  appId: "…"
+};</pre>
+<p>Chỉ dùng cấu hình Web. Không đưa khóa quản trị, mật khẩu hoặc JSON tài khoản dịch vụ vào GitHub. Trang cho phép người dùng Google đăng nhập, mỗi người chỉ được đọc và ghi dữ liệu của mình. Chủ dự án Firebase có quyền quản trị dữ liệu. Theo dõi mức sử dụng trong Console.</p>
+<h2>2. Cập nhật GitHub Pages</h2>
+<p>Giải nén ZIP ngoài. Trong kho cũ, chọn Add file → Upload files. Kéo toàn bộ nội dung đã giải nén, gồm cả source.zip còn nguyên, vào thư mục đang phát hành. index.html phải nằm ngay tại đó. Giữ config.js cũ nếu đã tùy chỉnh. Commit changes vào main. Chờ Actions hoàn tất và nhấn Ctrl + F5. Khi cập nhật lần sau, giữ lại firebase-config.js đã điền. Bản source.zip tải từ trang là mã mẫu chưa điền Firebase.</p>
+<h2>3. Chuyển tiến độ lần đầu</h2>
+<ol><li>Trên laptop, mở đúng website cũ bằng trình duyệt cũ. Kiểm tra bài học trước khi đăng nhập. Chọn Đăng nhập → Đăng nhập bằng Google. Cho phép cửa sổ bật lên. Chọn đúng tài khoản.</li>
+<li>Chờ báo Đã đồng bộ. Mở Tài khoản → Nhập tiến độ trên máy. Bản khách giữ nguyên. Nếu đã có kết quả trên đám mây, từ trùng giữ kết quả đám mây. Bản HTML mở bằng tệp cục bộ có vùng nhớ riêng, trang GitHub không tự đọc được.</li>
+<li>Trên Samsung, mở cùng trang bằng Chrome. Trong Cài đặt, kết nối đúng URL Apps Script /exec như laptop nếu chưa có. Đăng nhập cùng Google. Nếu điện thoại có tiến độ khách riêng, chọn nhập một lần trên máy đó. Dữ liệu mẫu và từng URL được tách riêng.</li>
+<li>Thử đánh dấu một từ trên laptop, chuyển thẻ rồi chờ Đã đồng bộ. Trên điện thoại vào Trang chủ → Tiếp tục học. Thử thêm yêu thích và kiểm tra lại trên laptop bằng Ôn tập → Yêu thích. Khi đang học, thẻ đang mở không tự nhảy theo máy kia. Mở lại danh sách ôn để cập nhật bộ lọc.</li></ol>
+<h2>4. Lưu ý khi học</h2>
+<p>Trạng thái từ, yêu thích, lịch sử, đặt lại và vị trí gần nhất được lưu trong Firestore. Khi trùng thay đổi cùng trường, dấu thời gian mới hơn thắng. Bật ngày giờ tự động trên cả hai máy. Vị trí được lưu theo bộ và ID thẻ, không lưu thứ tự xáo trộn. Khi mất mạng lúc đang học, dữ liệu chờ trên máy. Mở lại trang với cùng tài khoản khi có mạng. Chờ báo Đã đồng bộ trước khi đổi máy. Đăng xuất không xóa bộ nhớ cục bộ, nên chỉ dùng thiết bị cá nhân. Khi dữ liệu gần 890 KB, ứng dụng báo giới hạn và giữ thay đổi mới trên máy.</p>
+<p>Nếu không đăng nhập được, kiểm tra tên miền, Google provider, quyền bật cửa sổ và kết nối mạng. Nếu báo permission-denied, kiểm tra Rules đã Publish đúng dự án. Nếu hai máy khác dữ liệu, đối chiếu email, projectId và URL /exec. Không thay đổi ID từ khi sửa Sheets.</p><a href="index.html">Mở trang học</a></html>
