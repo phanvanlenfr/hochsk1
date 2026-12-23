@@ -48,6 +48,7 @@ function applyBook(q,remote){
  if(q!==session)return
  q.book=combine(q.book,remote);q.snapshot=expand(q.book);state=structuredClone(q.snapshot);cacheBook(q)
  if(!q.dirty)info('Đã đồng bộ · '+new Date().toLocaleTimeString('vi-VN'))
+ if($('#resultTable')){grades(+$('#gradeScope').value);return}
  if(current()){favorite(false);return}
  if($('.hero')||$('#statsView'))dashboard()
  else if($('#list'))listing($('article input')?.value||'')

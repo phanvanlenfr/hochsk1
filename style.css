@@ -18,3 +18,34 @@
 .inner{grid-template-columns:minmax(0,1fr)}
 .inner .back{gap:8px}
 @media(max-width:600px){#addWord{grid-template-columns:1fr}#editor{padding:15px}.inner button{padding:15px}.sounds{gap:5px}.sounds button{padding:10px}}
+.exam{max-width:960px;margin:16px auto;line-height:1.6}
+.exam label{display:block;margin:18px 0;font-weight:600}
+.exam select{display:block;width:100%;margin:5px 0;background-color:#f3f7fd;border:1px solid #cadff4}
+.exam progress{margin:12px 0 18px}
+.exam h1{color:#175ec7;font-size:38px}
+.exam p{font-size:16px;margin:12px 0}
+#shortage{color:#ab3b26}
+#prompt,.han{font:600 clamp(32px,5vw,60px)/1.35 "Microsoft YaHei",Arial,sans-serif;overflow-wrap:anywhere;color:#183153}
+#work{margin-top:20px}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.answer{min-height:74px;font-size:20px;justify-content:flex-start;text-align:left;border:1px solid #c2d9ef;overflow-wrap:anywhere}
+.answer span{background:#deecfd;color:#175ec7;padding:4px 11px;border-radius:8px;font-size:16px}
+#work button:disabled{opacity:1}
+.entry{flex-wrap:wrap;margin:16px auto}
+.entry input{flex:1 1 210px;font-size:21px}
+.tones{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));max-width:440px;gap:5px;margin:14px auto}
+.tones button{font-size:21px;font-weight:500;min-height:44px;background:#eaf3fc;padding:4px 8px}
+.tones button:hover{background:#cce3ff}
+#ink{width:100%;display:block;touch-action:none;cursor:crosshair;background:#f8fbff;border:1px solid #88b5e4;border-radius:12px;margin:12px 0}
+.rightQ{color:#07643b!important;background:#d9f2e6!important;border-color:#279c82!important}
+.wrongQ{color:#ac1625!important;background:#ffe4e8!important;border-color:#d6324b!important}
+#feedback>div,.exam .line p{padding:10px 15px;border-radius:12px;margin:15px 0;font-size:18px}
+#feedback button{margin:auto}
+.gradeWrap{overflow:auto;margin:14px 0}
+.gradeWrap table{border-collapse:collapse;width:100%;min-width:690px;text-align:left;font-size:15px}
+.gradeWrap th,.gradeWrap td{padding:10px}
+.gradeWrap th{background:#183153;color:white}
+.gradeWrap tr:nth-child(even){background:#eef6ff}
+.gradeWrap :is(td,th):last-child{position:sticky;right:0;background:#175ec7;color:white;text-align:center}
+.gradeWrap td:last-child{background:#d9f2e6;color:#07643b}
+@media(max-width:600px){.options{grid-template-columns:1fr}.answer{min-height:56px;font-size:17px}.exam .row{gap:6px}.exam button{padding:10px}.exam .entry button{width:100%}}
