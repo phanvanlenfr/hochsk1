@@ -1,2 +1,2 @@
-const ENDPOINT='';
+const ENDPOINT='https://script.google.com/macros/s/AKfycbxzhHcKRGEvWwIP1j5_K-FrcK2QmcnyuLOEZC5YBSAve8b9n2tqpPTD1SfkP4eBZFr_/exec';
 const example={units:[{name:'Lesson_01',title:'Chào hỏi',ids:['001','002'],type:0},{name:'Topic_01',title:'Chào hỏi và giao tiếp',ids:['001','002'],type:1}],words:[['001','你好','Nǐ hǎo','Xin chào','你好！','Nǐ hǎo!','Xin chào!'],['002','谢谢','Xièxie','Cảm ơn','谢谢你。','Xièxie nǐ.','Cảm ơn bạn.']]};
